@@ -1,0 +1,24 @@
+def is_valid_sequence(lst):
+    # Check condition 1: Exactly four distinct values
+    if len(set(lst)) != 4:
+        return False
+
+    # Check condition 2: No consecutive duplicates in the first 20 elements
+    for i in range(min(len(lst) - 1, 19)):
+        if lst[i] == lst[i + 1]:
+            return False
+
+    return True
+
+
+# Test examples
+inputs = [
+    [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+    [1, 2, 3, 3, 1, 2, 3, 3, 1, 2, 3, 3, 1, 2, 3, 3],
+    [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3],
+]
+
+for lst in inputs:
+    print(f"Input: {lst}")
+    print("Output:", is_valid_sequence(lst))
+    print()
